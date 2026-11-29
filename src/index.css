@@ -55,6 +55,13 @@ textarea { resize: vertical; }
 .small { font-size: 0.85rem; margin: 4px 0 0; }
 .reminder { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .reminder button { flex-shrink: 0; }
+.token-new { margin-top: 12px; padding: 12px; border: 1px dashed var(--border); border-radius: 12px; }
+.token-value { display: block; margin: 8px 0; word-break: break-all; font-size: 0.85rem; }
+.token-actions { display: flex; gap: 8px; }
+.token-new code, .token-list code { word-break: break-all; }
+.token-list { list-style: none; padding: 0; margin: 12px 0 0; }
+.token-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); }
+.token-list button { flex-shrink: 0; }
 
 .header-actions { display: flex; gap: 8px; align-items: center; }
 .header-link { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }

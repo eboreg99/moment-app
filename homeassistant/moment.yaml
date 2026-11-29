@@ -1,0 +1,39 @@
+# Home Assistant: Sensor "Tagebuch letzter Eintrag"
+# In configuration.yaml einfügen (oder als Package einbinden) und Home Assistant neu starten.
+# In secrets.yaml eintragen (mit "Bearer " davor):
+#   moment_api_token: "Bearer mtk_..."
+rest:
+  - resource: https://zfgwgabzuyfqwxkkssha.supabase.co/functions/v1/last-entry
+    method: GET
+    scan_interval: 900 # alle 15 Minuten
+    timeout: 30
+    headers:
+      Authorization: !secret moment_api_token
+    sensor:
+      - name: "Tagebuch letzter Eintrag"
+        unique_id: moment_last_entry_at
+        device_class: timestamp
+        icon: mdi:notebook-edit
+        value_template: "{{ value_json.last_entry_at }}"
+      - name: "Tagebuch letzter Tag"
+        unique_id: moment_last_entry_date
+        device_class: date
+        icon: mdi:calendar-check
+        value_template: "{{ value_json.last_entry_date }}"
+
+# Beispiel-Automation: Erinnerung um 21 Uhr, wenn heute noch nichts eingetragen wurde.
+# "notify.mobile_app_dein_handy" durch deinen Notify-Dienst ersetzen.
+automation:
+  - alias: "Tagebuch: Erinnerung um 21 Uhr"
+    triggers:
+      - trigger: time
+        at: "21:00:00"
+    conditions:
+      - condition: template
+        value_template: >
+          {{ states('sensor.tagebuch_letzter_tag') != now().date() | string }}
+    actions:
+      - action: notify.mobile_app_dein_handy
+        data:
+          title: "Tagebuch"
+          message: "Du hast heute noch nichts eingetragen."
