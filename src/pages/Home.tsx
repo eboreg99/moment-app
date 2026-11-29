@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { EntryRow } from '../components/EntryRow'
 import { ReminderToggle } from '../components/ReminderToggle'
+import { ApiTokens } from '../components/ApiTokens'
 import { addDays, formatLong, lookbacks, today } from '../lib/dates'
 import { getEntriesBetween, getEntriesByDates } from '../lib/entries'
 import { supabase } from '../lib/supabase'
@@ -76,6 +77,10 @@ export function Home({ session }: { session: Session }) {
 
       <section className="card">
         <ReminderToggle />
+      </section>
+
+      <section className="card">
+        <ApiTokens />
       </section>
     </main>
   )
