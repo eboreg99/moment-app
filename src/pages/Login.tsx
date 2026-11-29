@@ -11,7 +11,7 @@ export function Login() {
   return (
     <main className="center">
       <Logo size={96} />
-      <h1>Tagebuch</h1>
+      <h1>Moment</h1>
       <p>Deine Stimmung, jeden Tag.</p>
       <button className="primary" onClick={signIn}>Mit Google anmelden</button>
     </main>

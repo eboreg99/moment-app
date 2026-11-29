@@ -161,7 +161,7 @@ export function Heatmap({ entries, from, to, mode }: { entries: Entry[]; from: s
           {WEEKDAYS.map((w) => <span key={w} className="cal-head">{w}</span>)}
           {Array.from({ length: offset }, (_, i) => <span key={`pad${i}`} />)}
           {days.map((d) => (
-            <span key={d} className="cal-cell" style={{ background: color(d) }}
+            <span key={d} className="cal-cell" style={{ background: color(d), color: map.get(d) ? 'var(--on-mood)' : undefined }}
               onPointerMove={(ev) => show(ev, entryText(d, map.get(d)))}>
               {Number(d.slice(8))}
             </span>
