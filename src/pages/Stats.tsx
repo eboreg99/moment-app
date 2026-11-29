@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { EntryRow } from '../components/EntryRow'
 import { Heatmap, MoodLegend, TrendChart, WeekdayChart } from '../components/charts'
 import { formatShort, lookbacks, today } from '../lib/dates'
@@ -43,11 +42,7 @@ export function Stats() {
   const lbs = lookbacks(todayIso).filter((l, i) => i < 3 || (entries[0] && l.date >= entries[0].entry_date))
 
   return (
-    <main>
-      <header className="bar">
-        <Link to="/" className="back">‹ Zurück</Link>
-      </header>
-      <h1>Statistik</h1>
+    <>
       {error && <p className="error">{error}</p>}
       {loading ? <p>Lädt…</p> : (
         <>
@@ -88,6 +83,6 @@ export function Stats() {
           {lbs.map((l) => <EntryRow key={l.date} date={l.date} entry={byDate.get(l.date)} label={l.label} />)}
         </>
       )}
-    </main>
+    </>
   )
 }

@@ -42,13 +42,12 @@ export function formatShort(iso: string): string {
 
 export interface Lookback { label: string; date: string }
 
-/** Rückblicke: vor 1 Monat, 6 Monaten, 1 Jahr, 2 Jahren … (bis 10 Jahre) */
+/** Rückblicke: vor 1 Monat, 6 Monaten, 1, 2, 4 und 6 Jahren */
 export function lookbacks(iso: string): Lookback[] {
-  const list: Lookback[] = [
+  return [
     { label: 'Vor 1 Monat', date: subMonths(iso, 1) },
     { label: 'Vor 6 Monaten', date: subMonths(iso, 6) },
     { label: 'Vor 1 Jahr', date: subMonths(iso, 12) },
+    ...[2, 4, 6].map((y) => ({ label: `Vor ${y} Jahren`, date: subMonths(iso, 12 * y) })),
   ]
-  for (let y = 2; y <= 10; y++) list.push({ label: `Vor ${y} Jahren`, date: subMonths(iso, 12 * y) })
-  return list
 }

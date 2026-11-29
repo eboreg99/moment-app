@@ -15,10 +15,10 @@ self.addEventListener('push', (event) => {
   })() as { title?: string; body?: string; url?: string }
 
   event.waitUntil(
-    self.registration.showNotification(data.title ?? 'Tagebuch', {
+    self.registration.showNotification(data.title ?? 'Moment', {
       body: data.body ?? '',
       icon: 'pwa-192x192.png',
-      tag: 'tagebuch-reminder',
+      tag: 'moment-reminder',
       data: { url: data.url ?? self.registration.scope },
     }),
   )

@@ -35,5 +35,5 @@ automation:
     actions:
       - action: notify.mobile_app_dein_handy
         data:
-          title: "Tagebuch"
+          title: "Moment"
           message: "Du hast heute noch nichts eingetragen."
