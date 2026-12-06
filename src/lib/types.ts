@@ -13,6 +13,7 @@ export interface Entry {
   entry_date: string // YYYY-MM-DD
   mood: Mood
   note: string
+  health: string | null
   created_at: string
   updated_at: string
 }

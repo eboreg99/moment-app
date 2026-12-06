@@ -22,10 +22,10 @@ export async function getEntriesBetween(from: string, to: string): Promise<Entry
   return (data ?? []) as Entry[]
 }
 
-export async function saveEntry(date: string, mood: Mood, note: string): Promise<void> {
+export async function saveEntry(date: string, mood: Mood, note: string, health: string): Promise<void> {
   const { error } = await supabase
     .from('entries')
-    .upsert({ entry_date: date, mood, note }, { onConflict: 'user_id,entry_date' })
+    .upsert({ entry_date: date, mood, note, health: health || null }, { onConflict: 'user_id,entry_date' })
   if (error) throw error
 }
 
