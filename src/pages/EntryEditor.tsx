@@ -11,6 +11,7 @@ export function EntryEditor() {
   const [date, setDate] = useState(params.date ?? today())
   const [mood, setMood] = useState<Mood | null>(null)
   const [note, setNote] = useState('')
+  const [health, setHealth] = useState('')
   const [exists, setExists] = useState(false)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -24,6 +25,7 @@ export function EntryEditor() {
         if (cancelled) return
         setMood(e?.mood ?? null)
         setNote(e?.note ?? '')
+        setHealth(e?.health ?? '')
         setExists(Boolean(e))
       })
       .catch((e) => !cancelled && setError(String(e.message ?? e)))
@@ -36,7 +38,7 @@ export function EntryEditor() {
     setSaving(true)
     setError(null)
     try {
-      await saveEntry(date, mood, note.trim())
+      await saveEntry(date, mood, note.trim(), health.trim())
       navigate('/')
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -77,6 +79,10 @@ export function EntryEditor() {
           <label className="field">
             <span>Notiz</span>
             <textarea rows={6} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Was war heute los?" />
+          </label>
+          <label className="field">
+            <span>Gesundheit <small>(optional)</small></span>
+            <textarea rows={3} value={health} onChange={(e) => setHealth(e.target.value)} placeholder="Wie ging es dir körperlich?" />
           </label>
           {error && <p className="error">{error}</p>}
           <div className="actions">
